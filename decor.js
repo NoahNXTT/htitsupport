@@ -99,7 +99,14 @@ if (Object.hasOwn(DECOR, chosen)) {
     const flags = () => scatter(30, 'fall confetti', [6, 9], [18, 35], '', i => ({ background: ['#FF9933', '#fff', '#138808'][i % 3] }));
 
     const EFFECTS = {
-        christmas: () => scatter(90, 'fall snow', [1.5, 3.5], [25, 60], '', () => ({ opacity: rand(0.25, 0.7) })),
+        christmas: () => {
+            // snow bank that slowly builds up along the bottom
+            document.body.classList.add('snowy');
+            add(document.body, 'drift', '<svg viewBox="0 0 1200 60" preserveAspectRatio="none">' +
+                p('M0 26C90 6 170 8 260 24S430 44 540 24 740 4 850 22s240 22 350-6v44H0z', '#e8eefc') +
+                p('M0 44c150-18 260-6 390 0s250-22 420-8 260 8 390-4v28H0z', '#fff') + '</svg>');
+            scatter(90, 'fall snow', [1.5, 3.5], [25, 60], '', () => ({ opacity: rand(0.25, 0.7) }));
+        },
         newyear: () => { bursts(); scatter(35, 'fall confetti', [6, 9], [14, 28], '', i => ({ background: pick(i) })); },
         sankranti: () => scatter(8, 'fly', [44, 80], [9, 16], ART.kite, at),
         republic: flags,
