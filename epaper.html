@@ -1,89 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="shortcut icon" href="htmedia 32x32.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="htmedia 32x32.png" type="image/png">
+    <link rel="stylesheet" href="hthelper.css">
     <link rel="stylesheet" href="epaper.css">
     <title>HT-IT Support E-Paper</title>
 </head>
 <body>
-    <div class="credit">
-        <div class="credit01">
-            <p class="creditme">
-                @EeshanRaj
-            </p>
-        </div>
-    </div>
-    <div class="head">
-        <div class="header">
-            <div class="logo">
-                <img class="helpogo" src="ht-it support-light-mode.png" alt="HT-IT Support">
-            </div>
-        </div>
-    </div>
-    <div class="logbox">
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.livehindustan.com/" target="_blank">
-                    <img src="News Logo/hindustan.webp" alt="Hindustan" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.jagran.com/epaper/" target="_blank">
-                    <img src="News Logo/jagran-logo-light.png" alt="Dainik Jagran" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://www.bhaskar.com/epaper" target="_blank">
-                    <img src="News Logo/dainik-bhaskar-logo-logo.png" alt="Dainik Bhaskar" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.prabhatkhabar.com/" target="_blank">
-                    <img src="News Logo/prabhat_khabar-light.png" alt="Prabhat Khabar" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.indiatimes.com/timesepaper/publication-the-times-of-india,city-delhi.cms" target="_blank">
-                    <img src="News Logo/TOI-light.png" alt="Times of India" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.business-standard.com/bs_new/index.php?rt=landing/landingpage" target="_blank">
-                    <img src="News Logo/business-standard-logo.webp" alt="Business Standard" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.amarujala.com/home" target="_blank">
-                    <img src="News Logo/Amar_Ujala_Logo-light.png" alt="Amar Ujala" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.indiatimes.com/timesepaper/publication-the-economic-times,city-delhi.cms" target="_blank">
-                    <img src="News Logo/eco-times-light.png" alt="The Economic Times" class="imglink">
-                </a>
-            </button>
-        </div>
-        <div class="di">
-            <button  class="butt">
-                <a class="link" href="https://epaper.hindustantimes.com/" target="_blank">
-                    <img src="News Logo/Hindustan-Times-Logo-light.png" alt="Hindustan Times" class="imglink">
-                </a>
-            </button>
-        </div>
-    </div>
+    <header class="head">
+        <img class="helpogo" src="ht-it support-light-mode.png" alt="HT-IT Support">
+    </header>
+    <p class="greeting" hidden></p>
+    <main>
+        <nav class="logbox">
+            <a class="butt" href="https://epaper.livehindustan.com/" target="_blank" rel="noopener"><img src="News Logo/hindustan.webp" alt="Hindustan" class="imglink"></a>
+            <a class="butt" href="https://epaper.jagran.com/epaper/" target="_blank" rel="noopener"><img src="News Logo/jagran-logo-light.png" alt="Dainik Jagran" class="imglink"></a>
+            <a class="butt" href="https://www.bhaskar.com/epaper" target="_blank" rel="noopener"><img src="News Logo/dainik-bhaskar-logo-logo.png" alt="Dainik Bhaskar" class="imglink"></a>
+            <a class="butt" href="https://epaper.prabhatkhabar.com/" target="_blank" rel="noopener"><img src="News Logo/prabhat_khabar-light.png" alt="Prabhat Khabar" class="imglink"></a>
+            <a class="butt" href="https://epaper.indiatimes.com/timesepaper/publication-the-times-of-india,city-delhi.cms" target="_blank" rel="noopener"><img src="News Logo/TOI-light.png" alt="Times of India" class="imglink"></a>
+            <a class="butt" href="https://epaper.business-standard.com/bs_new/index.php?rt=landing/landingpage" target="_blank" rel="noopener"><img src="News Logo/business-standard-logo.webp" alt="Business Standard" class="imglink"></a>
+            <a class="butt" href="https://epaper.amarujala.com/home" target="_blank" rel="noopener"><img src="News Logo/Amar_Ujala_Logo-light.png" alt="Amar Ujala" class="imglink"></a>
+            <a class="butt" href="https://epaper.indiatimes.com/timesepaper/publication-the-economic-times,city-delhi.cms" target="_blank" rel="noopener"><img src="News Logo/eco-times-light.png" alt="The Economic Times" class="imglink"></a>
+            <a class="butt" href="https://epaper.hindustantimes.com/" target="_blank" rel="noopener"><img src="News Logo/Hindustan-Times-Logo-light.png" alt="Hindustan Times" class="imglink"></a>
+        </nav>
+    </main>
+    <p class="credit">@EeshanRaj</p>
+    <script src="themes.js"></script>
+    <script src="decor.js"></script>
 </body>
 </html>

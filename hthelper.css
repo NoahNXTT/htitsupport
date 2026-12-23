@@ -1,175 +1,149 @@
-body,html{
-    height: 100%;
-    width: 100%;
+:root {
+    color-scheme: dark;
+    --bg: rgb(29, 40, 58);
+    --ink: rgb(10, 14, 20);
+    --text: #f0f0f0;
+    --muted: #a9b4c7;
+    --a: #ff0000;
+    --b: #0000ff;
+    --stops: var(--a), var(--b);
+    --swirl: var(--a), var(--b), var(--a);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
     margin: 0;
-}
-body{
-    background-color: rgb(29, 40, 58);
-    margin-top: 0px;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
-    padding-top: 25px;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Zain', 'Segoe UI', sans-serif;
 }
-
-.head{
-    position: fixed;
+.head {
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    height: 60px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    background-color: rgb(10, 14, 20);
-    z-index: 100;
-    background-origin: border-box;
-    background-repeat: no-repeat;
-    border: solid;
-    border-width: 0px;
-    border-bottom-width: 1px;
-    border-bottom-color: rgb(245, 245, 245);
-}
-.helpogo{
-    margin-top: 7px;
-    width: 400px;
-    z-index: 101;
-    font-family: 'segoe ui';
-    font-size: 35px;
-    color: #f0f0f0;
-}
-/* .link{
-    text-decoration: none;
-    color: #f0f0f0;
-    font-size: 24px;
-    font-family: 'segoe ui';
-    padding: 35px;
-}
-.link01{
-    text-decoration: none;
-    color: #f0f0f0;
-    font-size: 24px;
-    font-family: 'segoe ui';
-    padding-left: 105px;
-    padding-right: 105px;
-    padding-top: 25px;
-    padding-bottom: 25px;
-}
-.link02{
-    text-decoration: none;
-    color: #f0f0f0;
-    font-size: 24px;
-    font-family: 'segoe ui';
-    padding-left: 70px;
-    padding-right: 70px;
-    padding-top: 15px;
-    padding-bottom: 15px;
-} */
-.logbox{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-}
-.butt{
-    position: relative;
-    width: 250px;
-    height: 90px;
-    background-color: rgb(10, 14, 20);
-    border: none;
-    margin: 15px;
-    border-radius: 1000px;
+    z-index: 10;
     display: flex;
     justify-content: center;
-    align-items: center;
-    transition: z-index 0.25s;
-    -webkit-transition: z-index 0.25s;
-    -moz-transition: z-index 0.25s;
-    -ms-transition: z-index 0.25s;
-    -o-transition: z-index 0.25s;
-    cursor: pointer;
+    padding: 16px 20px;
+    background: var(--ink);
 }
-.butt::after{
+.head::after {
     content: '';
-    height: 100%;
-    width: 100%;
     position: absolute;
-    background-image: linear-gradient(to bottom right,red, blue);
-    border-radius: 1000px;
-    z-index: -1;
-    padding: 5px;
-
+    inset: auto 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--stops));
 }
-.butt:hover{
-    z-index: 0;
-    box-shadow: 30px 0 100px #ff0000d3, -30px 0 100px #0000ffc9;
-}
+.helpogo { display: block; width: min(400px, 100%); height: auto; }
 
-.credit{
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    text-align: center; /* Adjust this if you want it centered */
-}
-.credit p{
-    margin: 0;
-    padding: 10px;
-    font-size: 12px;
-    color: white;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+.greeting { min-height: 64px; margin: 24px 16px 0; text-align: center; font-size: 30px; }
+.greeting[hidden] { visibility: hidden; }
 
-.credit-right{
-    text-align: right;
+main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(1140px, 100%);
+    margin: 0 auto;
+    padding: 32px 20px;
 }
-
-.credit-left{
-    text-align: left;
+.logbox {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
 }
-
-
-/* code post update 05 down below*/
-/* fixed padding issue of links */
-.link, .link01, .link02, .link03, .link04, .link05, .link06, .link07, .link08, .link09, .link10, .link11, .link12, .link13, .link14, .link15{
+.butt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 94px;
+    padding: 14px 18px;
+    border: 5px solid transparent;
+    border-radius: 999px;
+    background:
+        linear-gradient(var(--ink), var(--ink)) padding-box,
+        conic-gradient(from var(--spin), var(--swirl)) border-box;
+    animation: swirl 14s linear infinite;
+    color: var(--text);
+    font-size: 32px;
+    line-height: 1.1;
+    text-align: center;
     text-decoration: none;
-    color: #f0f0f0;
-    font-size: 30px;
-    font-family: 'zain';
+    transition: transform .18s ease, box-shadow .25s ease;
 }
-.link{
-    padding: 30px 50px 30px 50px;
+.butt:hover,
+.butt:focus-visible {
+    box-shadow: -10px 0 32px color-mix(in srgb, var(--a) 50%, transparent),
+                10px 0 32px color-mix(in srgb, var(--b) 55%, transparent);
+    transform: translateY(-2px);
 }
-.link01{
-    padding: 30px 60px 30px 60px;
+.butt:active { transform: translateY(0); }
+.butt:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.credit { margin: 0; padding: 14px; text-align: center; font-size: 16px; color: var(--muted); }
+
+/* the ring colours travel round each button */
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes swirl { to { --spin: 360deg; } }
+
+/* festival background effects */
+.fx { position: fixed; z-index: 0; pointer-events: none; }
+.fx svg { display: block; width: 100%; height: 100%; }
+.fall { top: -60px; animation: fall linear infinite; }
+.snow { background: #fff; border-radius: 50% 40% 55% 45%; }
+.confetti { scale: 1 .45; opacity: .65; }
+.fly { opacity: .7; animation: fly ease-in-out infinite; }
+.puff { border-radius: 50%; background: radial-gradient(currentColor, transparent 68%); opacity: 0; animation: puff ease-out infinite; }
+.shoot { opacity: .65; animation: shoot linear infinite; }
+.rise { bottom: -10px; border-radius: 50%; animation: rise linear infinite; }
+.float { bottom: 0; animation: float ease-in-out infinite alternate; }
+@keyframes fall { from { transform: rotate(0); } to { transform: translate(40px, 112vh) rotate(300deg); } }
+@keyframes fly { 0%, 100% { transform: translate(0, 0) rotate(-8deg); } 50% { transform: translate(40px, -35px) rotate(10deg); } }
+@keyframes puff { 0% { transform: scale(.2); opacity: 0; } 35% { opacity: .5; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes shoot { from { transform: translateX(-80px); } to { transform: translateX(105vw); } }
+@keyframes rise { to { transform: translate(30px, -105vh); opacity: 0; } }
+@keyframes float { to { transform: translate(24px, -8px); } }
+
+@media (max-width: 900px) {
+    .logbox { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
-.link02{
-    padding: 30px 42px 30px 42px;
+@media (max-width: 480px) {
+    main { padding: 24px 12px; }
+    .butt { min-height: 76px; padding: 10px; font-size: 25px; }
+    .greeting { font-size: 25px; }
 }
-.link03, .link10, .link11{
-    padding: 30px 95px 30px 95px;
+@media (prefers-reduced-motion: reduce) {
+    .butt { transition: none; animation: none; }
+    .butt:hover, .butt:focus-visible { transform: none; }
+    .fx { display: none; }
 }
-.link04,.link05{
-    padding: 30px 65px 30px 65px;
+
+/* festival decorations (added by decor.js) */
+.greeting { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.greeting[hidden] { visibility: hidden; }
+.mini { width: 56px; height: 56px; flex: none; }
+.mini svg, .corner svg, .hat svg { display: block; width: 100%; height: 100%; }
+.corner { position: fixed; z-index: 0; pointer-events: none; }
+.corner { bottom: 14px; width: 120px; height: 120px; }
+.corner.left { left: 18px; }
+.corner.right { right: 18px; }
+.logo-wrap { position: relative; display: block; width: min(400px, 100%); }
+.logo-wrap .helpogo { width: 100%; }
+.hat { position: absolute; top: -15px; left: -20px; width: 46px; height: 46px; transform: rotate(-22deg); }
+.burst {
+    border-radius: 50%;
+    background: repeating-conic-gradient(currentColor 0 4deg, transparent 4deg 30deg);
+    -webkit-mask: radial-gradient(transparent 30%, #000 32% 68%, transparent 70%);
+    mask: radial-gradient(transparent 30%, #000 32% 68%, transparent 70%);
+    opacity: 0;
+    animation: burst ease-out infinite;
 }
-.link06{
-    padding: 30px 40px 30px 40px;
-}
-.link07{
-    padding: 30px 75px 30px 75px;
-}
-.link08{
-    padding: 30px 60px 30px 60px;
-}
-.link09{
-    padding: 30px 65px 30px 65px;
-}
-.link13{
-    padding: 30px 70px 30px 70px;
-}
-.link14, .link15{
-    padding: 30px 75px 30px 75px;
-}
-.link12{
-    padding: 30px 60px 30px 60px;
-}
+@keyframes burst { 0% { transform: scale(.2); opacity: 1; } 60%, 100% { transform: scale(1.3); opacity: 0; } }
+@media (max-width: 1300px) { .corner { width: 70px; height: 70px; left: auto; } .corner.left { left: 8px; } .corner.right { right: 8px; } }
+@media (max-width: 900px) { .corner { display: none; } .mini { width: 40px; height: 40px; } }
+.corner.grounded { bottom: 0; }
